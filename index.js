@@ -32,6 +32,21 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     // await client.connect();
     // Send a ping to confirm a successful connection
+    app.get('/api/jobs' , async(req, res)=>{
+      const query = {}
+     if(req.query.companyId){
+      query.companyId = req.query.companyId
+     }
+     if(req.query.status){
+      query.status = req.query.status
+     }
+     const cursor = jobs.find(query);
+     const result = await cursor.toArray()
+
+     res.send(result)
+
+
+    })
      app.post('/api/jobs',async(req ,res)=>{
         const job = req.body;
         const  result = await jobs.insertOne(job)
