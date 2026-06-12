@@ -29,6 +29,7 @@ async function run() {
   try {
      const db = client.db("hireloop_user");
     const jobs = db.collection("jobs");
+    const companiesCollections = db.collection('companies')
     // Connect the client to the server	(optional starting in v4.7)
     // await client.connect();
     // Send a ping to confirm a successful connection
@@ -51,6 +52,20 @@ async function run() {
         const job = req.body;
         const  result = await jobs.insertOne(job)
         res.send(result)
+     })
+    app.get('/api/company',async(res,req)=>{
+      const query = {}
+      if(req.query.recruiterId){
+        query.recruiterId = req.query.recruiterId
+      }
+       const result = await companiesCollections.insertOne(company)
+   res.send(result)
+    })
+     app.post('/api/company',async(req , res)=>{
+ const company = req.body;
+
+   const result = await companiesCollections.insertOne(company)
+   res.send(result)
      })
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
